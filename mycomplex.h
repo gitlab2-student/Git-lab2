@@ -1,39 +1,29 @@
-#ifndef _MY_COMPLEX_H_
-#define _MY_COMPLEX_H_
+#ifndef MYCOMPLEX_H
+#define MYCOMPLEX_H
+
 #include <iostream>
-using namespace std;
-class Complex
-{double Re;
-	double Im; 
-	public:
-Complex(double aRe=0, double aIm=0);
-Complex(const Complex&);
-~Complex(    );
-void Set(double aRe, double aIm=0);
-operator double();
- double abs();
- friend istream& operator>>(   istream&,Complex&) ; 
 
+class Complex {
+public:
+    Complex();
+    Complex(double re, double im);
+    Complex(const Complex& other);
 
+    double get_re() const;
+    double get_im() const;
+    void set(double re, double im);
 
-friend ostream& operator<< (ostream&, Complex & );
+    double abs() const;
+    Complex operator+(const Complex& other) const;
+    Complex operator-(const Complex& other) const;
+    Complex operator*(const Complex& other) const;
+    Complex& operator=(const Complex& other);
+    operator double() const;
+    friend std::ostream& operator<<(std::ostream& os, Complex& c);
 
-Complex operator+ (const Complex&);
-Complex operator- (const Complex&);
-Complex operator+ (const double&);
-friend 		Complex operator+ (const double&, const Complex&);
-Complex operator- (const double&);
-friend Complex operator- (const 	double&, const Complex&);
-Complex operator* (const Complex&);
-Complex operator* (const double&);
-friend Complex operator* (const double&, const Complex&)    ;Complex operator/ (const double&);
+private:
+    double re_;
+    double im_;
+};
 
-    Complex& operator+= (const Complex&);
-Complex  &  operator-= (const Complex&)    ;
-    Complex& operator*= (const Complex& );  Complex& operator  += (const double&);
-Complex& operator-= (const double&);
-Complex  &operator  *=(const double  & );
-Complex  & operator /=( const   double & );
-Complex& operator = (  const   Complex&);
-Complex & operator= (const double&);};
-#endif
+#endif // MYCOMPLEX_H
