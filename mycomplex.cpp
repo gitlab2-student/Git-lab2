@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cmath>
+#include <string>
 #include "mycomplex.h"
 
 Complex::Complex(double re, double im) {
@@ -22,56 +23,56 @@ void Complex::set(double re, double im) {
     im_ = im;
 }
 
-Complex::operator double() {
+Complex::operator double() const {
     return abs();
 }
 
-double Complex::abs() {
+double Complex::abs() const {
     return std::sqrt(re_ * re_ + im_ * im_);
 }
 
-Complex Complex::operator+(const Complex& rval) {
+Complex Complex::operator+(const Complex& rval) const {
     Complex result;
     result.re_ = re_ + rval.re_;
     result.im_ = im_ + rval.im_;
     return result;
 }
 
-Complex Complex::operator-(const Complex& rval) {
+Complex Complex::operator-(const Complex& rval) const {
     Complex result;
     result.re_ = re_ - rval.re_;
     result.im_ = im_ - rval.im_;
     return result;
 }
 
-Complex Complex::operator+(const double& val) {
+Complex Complex::operator+(const double& val) const {
     Complex result;
     result.re_ = re_ + val;
     result.im_ = im_;
     return result;
 }
 
-Complex Complex::operator-(const double& rval) {
+Complex Complex::operator-(const double& rval) const {
     Complex result(*this);
     result.re_ = re_ - rval;
     return result;
 }
 
-Complex Complex::operator*(const Complex& rval) {
+Complex Complex::operator*(const Complex& rval) const {
     Complex result;
     result.re_ = re_ * rval.re_ - im_ * rval.im_;
     result.im_ = re_ * rval.im_ + im_ * rval.re_;
     return result;
 }
 
-Complex Complex::operator*(const double& rval) {
+Complex Complex::operator*(const double& rval) const {
     Complex result;
     result.re_ = re_ * rval;
     result.im_ = im_ * rval;
     return result;
 }
 
-Complex Complex::operator/(const double& rval) {
+Complex Complex::operator/(const double& rval) const {
     Complex result;
     result.re_ = re_ / rval;
     result.im_ = im_ / rval;
@@ -132,12 +133,12 @@ Complex& Complex::operator=(const double& rval) {
 }
 
 std::istream& operator>>(std::istream& stream, Complex& a) {
-    char tmp[256];
+       std::string tmp;
     stream >> a.re_ >> a.im_ >> tmp;
     return stream;
 }
 
-std::ostream& operator<<(std::ostream& stream, Complex& a) {
+std::ostream& operator<<(std::ostream& stream, const Complex& a) {
     stream << a.re_;
     if (!(a.im_ < 0)) {
         stream << '+';
