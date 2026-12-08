@@ -1,49 +1,96 @@
-#ifndef MYCOMPLEX_H
-#define MYCOMPLEX_H
+/*!
+  @file
+  @brief Заголовочный файл класса Complex
+*/
+
+#ifndef _MY_COMPLEX_H_
+#define _MY_COMPLEX_H_
 
 #include <iostream>
 
+using namespace std;
+
+/*!
+  @brief Класс комплексного числа
+*/
 class Complex {
+  /*!
+    @brief Действительная составляющая
+  */
+  double re;
+
+  /*!
+    @brief Мнимая составляющая
+  */
+  double im;
+
 public:
-    explicit Complex(double re = 0, double im = 0);
-    Complex(const Complex& other);
-    ~Complex();
+  /*!
+    @brief Конструктор класса
+    @param a_re Действительная составляющая
+    @param a_im Мнимая составляющая
+  */
+  Complex(double a_re = 0, double a_im = 0);
 
-    void set(double re, double im = 0);
-    explicit operator double() const;
-    double abs() const;
+  /*!
+    @brief Конструктор копирования
+    @param complex_num Копируемое комплексное число
+  */
+  Complex(const Complex& complex_num);
 
-    friend std::istream& operator>>(std::istream& is, Complex& c);
-    friend std::ostream& operator<<(std::ostream& os, const Complex& c);
+  /*!
+    @brief Деструктор класса
+  */
+  ~Complex();
 
-    Complex operator+(const Complex& other) const;
-    Complex operator-(const Complex& other) const;
-    Complex operator+(const double& val) const;
-    friend Complex operator+(const double& val, const Complex& other);
+  /*!
+    @brief Преобразование комплексного числа к вещественному (его модуль)
+    @return Модуль комплексного числа
+  */
+  operator double();
 
-    Complex operator-(const double& val) const;
-    friend Complex operator-(const double& val, const Complex& other);
+  /*!
+    @brief Сложение двух комплексных чисел
+    @param other Второе слагаемое
+    @return Результат сложения
+  */
+  Complex operator + (const Complex& other);
 
-    Complex operator*(const Complex& other) const;
-    Complex operator*(const double& val) const;
-    friend Complex operator*(const double& val, const Complex& other);
+  /*!
+    @brief Сложение комплексного числа с вещественным
+    @param val Вещественное слагаемое
+    @return Результат сложения
+  */
+  Complex operator + (const double& val);
 
-    Complex operator/(const double& val) const;
+  /*!
+    @brief Умножение двух комплексных чисел
+    @param other Второй множитель
+    @return Результат умножения
+  */
+  Complex operator * (const Complex& other);
 
-    Complex& operator+=(const Complex& other);
-    Complex& operator-=(const Complex& other);
-    Complex& operator*=(const Complex& other);
-    Complex& operator+=(const double& val);
-    Complex& operator-=(const double& val);
-    Complex& operator*=(const double& val);
-    Complex& operator/=(const double& val);
+  /*!
+    @brief Умножение комплексного числа на вещественное
+    @param val Вещественный множитель
+    @return Результат умножения
+  */
+  Complex operator * (const double& val);
 
-    Complex& operator=(const Complex& other);
-    Complex& operator=(const double& val);
+  /*!
+    @brief Вычитание двух комплексных чисел
+    @param other Вычитаемое комплексное число
+    @return Результат вычитания
+  */
+  Complex operator - (const Complex& other);
 
-private:
-    double re_;
-    double im_;
+  /*!
+    @brief Вычитание вещественного числа из комплексного
+    @param val Вычитаемое вещественное число
+    @return Результат вычитания
+  */
+  Complex operator - (const double& val);
 };
 
-#endif // MYCOMPLEX_H
+#endif
+//（注：内容由AI生成）

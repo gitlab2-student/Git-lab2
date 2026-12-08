@@ -3,3 +3,8 @@ app
 *.txt
 check_const
 check_compare
+# Doxygen generated documentation
+html/
+latex/
+xml/
+man/
