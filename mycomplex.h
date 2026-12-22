@@ -44,6 +44,17 @@ public:
   ~Complex();
 
   /*!
+    @brief Задать значения действительной и мнимой частей
+  */
+  void set(double a_re, double a_im);
+
+  /*!
+    @brief Модуль комплексного числа
+    @return Модуль
+  */
+  double abs() const;
+
+  /*!
     @brief Преобразование комплексного числа к вещественному (его модуль)
     @return Модуль комплексного числа
   */
@@ -51,46 +62,104 @@ public:
 
   /*!
     @brief Сложение двух комплексных чисел
-    @param other Второе слагаемое
-    @return Результат сложения
   */
   Complex operator + (const Complex& other);
 
   /*!
     @brief Сложение комплексного числа с вещественным
-    @param val Вещественное слагаемое
-    @return Результат сложения
   */
   Complex operator + (const double& val);
 
   /*!
-    @brief Умножение двух комплексных чисел
-    @param other Второй множитель
-    @return Результат умножения
-  */
-  Complex operator * (const Complex& other);
-
-  /*!
-    @brief Умножение комплексного числа на вещественное
-    @param val Вещественный множитель
-    @return Результат умножения
-  */
-  Complex operator * (const double& val);
-
-  /*!
     @brief Вычитание двух комплексных чисел
-    @param other Вычитаемое комплексное число
-    @return Результат вычитания
   */
   Complex operator - (const Complex& other);
 
   /*!
     @brief Вычитание вещественного числа из комплексного
-    @param val Вычитаемое вещественное число
-    @return Результат вычитания
   */
   Complex operator - (const double& val);
+
+  /*!
+    @brief Умножение двух комплексных чисел
+  */
+  Complex operator * (const Complex& other);
+
+  /*!
+    @brief Умножение комплексного числа на вещественное
+  */
+  Complex operator * (const double& val);
+
+  /*!
+    @brief Деление комплексного числа на вещественное
+  */
+  Complex operator / (const double& val);
+
+  /*!
+    @brief Присваивание комплексного числа
+  */
+  Complex& operator = (const Complex& other);
+
+  /*!
+    @brief Присваивание вещественного числа
+  */
+  Complex& operator = (const double& val);
+
+  /*!
+    @brief Сложение с присваиванием (комплексное)
+  */
+  Complex& operator += (const Complex& other);
+
+  /*!
+    @brief Сложение с присваиванием (вещественное)
+  */
+  Complex& operator += (const double& val);
+
+  /*!
+    @brief Вычитание с присваиванием (комплексное)
+  */
+  Complex& operator -= (const Complex& other);
+
+  /*!
+    @brief Вычитание с присваиванием (вещественное)
+  */
+  Complex& operator -= (const double& val);
+
+  /*!
+    @brief Умножение с присваиванием (комплексное)
+  */
+  Complex& operator *= (const Complex& other);
+
+  /*!
+    @brief Умножение с присваиванием (вещественное)
+  */
+  Complex& operator *= (const double& val);
+
+  /*!
+    @brief Деление с присваиванием (вещественное)
+  */
+  Complex& operator /= (const double& val);
+
+  friend istream& operator >> (istream& stream, Complex& a);
+  friend ostream& operator << (ostream& stream, const Complex& a);
+  friend Complex operator + (const double& lval, const Complex& rval);
+  friend Complex operator - (const double& lval, const Complex& rval);
+  friend Complex operator * (const double& lval, const Complex& rval);
 };
 
+/*!
+  @brief Сложение вещественного и комплексного числа (дружественная функция)
+*/
+Complex operator + (const double& lval, const Complex& rval);
+
+/*!
+  @brief Вычитание комплексного числа из вещественного (дружественная функция)
+*/
+Complex operator - (const double& lval, const Complex& rval);
+
+/*!
+  @brief Умножение вещественного и комплексного числа (дружественная функция)
+*/
+Complex operator * (const double& lval, const Complex& rval);
+
 #endif
-//（注：内容由AI生成）

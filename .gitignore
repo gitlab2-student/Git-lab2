@@ -3,6 +3,13 @@ app
 *.txt
 check_const
 check_compare
+# Build output (bin/ and object files)
+bin/
+*.o
+# Backup files
+*.bak
+# Local helper script
+make.bat
 # Doxygen generated documentation
 html/
 latex/

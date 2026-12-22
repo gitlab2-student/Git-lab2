@@ -1,54 +1,43 @@
 /*!
   @file
-  @brief Файл с описанием методов класса Complex
+  @brief Реализация класса комплексного числа Complex
 */
 
 #include <iostream>
 #include <cmath>
+#include <string>
 #include "mycomplex.h"
 
 using namespace std;
 
-/*!
-  @brief Конструктор класса
-  @param a_re Действительная составляющая
-  @param a_im Мнимая составляющая
-*/
 Complex::Complex(double a_re, double a_im) {
   re = a_re;
   im = a_im;
 }
 
-/*!
-  @brief Конструктор класса
-  @param complex_num Комплексное число
-*/
 Complex::Complex(const Complex& complex_num) {
   re = complex_num.re;
   im = complex_num.im;
 }
 
-/*!
-  @brief Деструктор класса
-*/
 Complex::~Complex() {
   re = 0.0;
   im = 0.0;
 }
 
-/*!
-  @brief Возвращает модуль комплексного числа
-  @return Модуль комплексного числа
-*/
-Complex::operator double() {
+void Complex::set(double a_re, double a_im) {
+  re = a_re;
+  im = a_im;
+}
+
+double Complex::abs() const {
   return sqrt(re * re + im * im);
 }
 
-/*!
-  @brief Сложение двух комплексных чисел
-  @param other Второе слагаемое
-  @return Результат сложения
-*/
+Complex::operator double() {
+  return abs();
+}
+
 Complex Complex::operator + (const Complex& other) {
   Complex result;
   result.re = re + other.re;
@@ -56,11 +45,6 @@ Complex Complex::operator + (const Complex& other) {
   return result;
 }
 
-/*!
-  @brief Сложение комплексного числа с вещественным
-  @param val Вещественное слагаемое
-  @return Результат сложения
-*/
 Complex Complex::operator + (const double& val) {
   Complex result;
   result.re = re + val;
@@ -68,35 +52,6 @@ Complex Complex::operator + (const double& val) {
   return result;
 }
 
-/*!
-  @brief Умножение двух комплексных чисел
-  @param other Второй множитель
-  @return Результат умножения
-*/
-Complex Complex::operator * (const Complex& other) {
-  Complex result;
-  result.re = re * other.re - im * other.im;
-  result.im = re * other.im + im * other.re;
-  return result;
-}
-
-/*!
-  @brief Умножение комплексного числа на вещественное
-  @param val Вещественный множитель
-  @return Результат умножения
-*/
-Complex Complex::operator * (const double& val) {
-  Complex result;
-  result.re = re * val;
-  result.im = im * val;
-  return result;
-}
-
-/*!
-  @brief Вычитание двух комплексных чисел
-  @param other Вычитаемое комплексное число
-  @return Результат вычитания
-*/
 Complex Complex::operator - (const Complex& other) {
   Complex result;
   result.re = re - other.re;
@@ -104,15 +59,119 @@ Complex Complex::operator - (const Complex& other) {
   return result;
 }
 
-/*!
-  @brief Вычитание вещественного числа из комплексного
-  @param val Вычитаемое вещественное число
-  @return Результат вычитания
-*/
 Complex Complex::operator - (const double& val) {
-  Complex result;
+  Complex result(*this);
   result.re = re - val;
-  result.im = im;
   return result;
 }
-//（注：内容由AI生成）
+
+Complex Complex::operator * (const Complex& other) {
+  Complex result;
+  result.re = re * other.re - im * other.im;
+  result.im = re * other.im + im * other.re;
+  return result;
+}
+
+Complex Complex::operator * (const double& val) {
+  Complex result;
+  result.re = re * val;
+  result.im = im * val;
+  return result;
+}
+
+Complex Complex::operator / (const double& val) {
+  Complex result;
+  result.re = re / val;
+  result.im = im / val;
+  return result;
+}
+
+Complex& Complex::operator = (const Complex& other) {
+  re = other.re;
+  im = other.im;
+  return *this;
+}
+
+Complex& Complex::operator = (const double& val) {
+  re = val;
+  im = 0.0;
+  return *this;
+}
+
+Complex& Complex::operator += (const Complex& other) {
+  re += other.re;
+  im += other.im;
+  return *this;
+}
+
+Complex& Complex::operator += (const double& val) {
+  re += val;
+  return *this;
+}
+
+Complex& Complex::operator -= (const Complex& other) {
+  re -= other.re;
+  im -= other.im;
+  return *this;
+}
+
+Complex& Complex::operator -= (const double& val) {
+  re -= val;
+  return *this;
+}
+
+Complex& Complex::operator *= (const Complex& other) {
+  double tmp_re = re;
+  re = re * other.re - im * other.im;
+  im = tmp_re * other.im + im * other.re;
+  return *this;
+}
+
+Complex& Complex::operator *= (const double& val) {
+  re *= val;
+  im *= val;
+  return *this;
+}
+
+Complex& Complex::operator /= (const double& val) {
+  re /= val;
+  im /= val;
+  return *this;
+}
+
+istream& operator >> (istream& stream, Complex& a) {
+  stream >> a.re >> a.im;
+  return stream;
+}
+
+ostream& operator << (ostream& stream, const Complex& a) {
+  stream << a.re;
+  if (!(a.im < 0)) {
+    stream << '+';
+  }
+  stream << a.im << 'i';
+  return stream;
+}
+
+Complex operator + (const double& lval, const Complex& rval) {
+  Complex result;
+  result.re = lval + rval.re;
+  result.im = rval.im;
+  return result;
+}
+
+Complex operator - (const double& lval, const Complex& rval) {
+  Complex result;
+  result.re = lval - rval.re;
+  result.im = -rval.im;
+  return result;
+}
+
+Complex operator * (const double& lval, const Complex& rval) {
+  Complex result;
+  result.re = lval * rval.re;
+  result.im = lval * rval.im;
+  return result;
+}
+ 
+ 
